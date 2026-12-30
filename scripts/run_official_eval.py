@@ -31,6 +31,14 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def metric_path(path: Path) -> str:
+    """在 metrics.json 里记录相对仓库根的 POSIX 路径，避免把本机绝对路径写进提交文件。"""
+    try:
+        return path.resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def run_step(argv: list[str], *, cwd: Path) -> None:
     print("\n$ " + " ".join(str(a) for a in argv), flush=True)
     subprocess.run(argv, cwd=str(cwd), check=True)
@@ -185,10 +193,10 @@ def main() -> int:
         "avg_latency_s": (perf.get("avg_latency_s") or {}).get("mean"),
         "reference_points": subtotal.get("reference_points"),
         "artifacts": {
-            "predictions": str(preds),
-            "poc_results": str(poc_out) if not args.skip_poc else None,
-            "score": str(score_out),
-            "traces": str(trace_dir),
+            "predictions": metric_path(preds),
+            "poc_results": metric_path(poc_out) if not args.skip_poc else None,
+            "score": metric_path(score_out),
+            "traces": metric_path(trace_dir),
         },
         "score": score,
     }
