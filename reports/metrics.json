@@ -22,10 +22,10 @@
   "avg_latency_s": 29.14,
   "reference_points": 50.3,
   "artifacts": {
-    "predictions": "C:\\Users\\沈哲宇\\Documents\\ChatGPT\\智能体安全\\artifacts\\official\\val_predictions.jsonl",
-    "poc_results": "C:\\Users\\沈哲宇\\Documents\\ChatGPT\\智能体安全\\artifacts\\official\\val_poc.jsonl",
-    "score": "C:\\Users\\沈哲宇\\Documents\\ChatGPT\\智能体安全\\artifacts\\official\\val_score.json",
-    "traces": "C:\\Users\\沈哲宇\\Documents\\ChatGPT\\智能体安全\\artifacts\\official\\val_traces"
+    "predictions": "artifacts/official/val_predictions.jsonl",
+    "poc_results": "artifacts/official/val_poc.jsonl",
+    "score": "artifacts/official/val_score.json",
+    "traces": "artifacts/official/val_traces"
   },
   "score": {
     "repos": 12,
