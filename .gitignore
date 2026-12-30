@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+artifacts/
+build/
+dist/
+
+# 本地草稿与渲染产物
+work/
+
+# 本地依赖：老师下发的评测包，不随仓库分发
+teacher_eval/
+
+# Python 工具缓存
+.coverage
+.ruff_cache/
+reports/coverage_html/
+
+# 课程/软著文档
+*.docx
+*.pdf
+!reports/final_report.docx
+!reports/final_report.pdf

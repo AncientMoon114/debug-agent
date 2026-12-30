@@ -1,0 +1,284 @@
+# Local Python candidate rules for the course project.
+# Every match needs source/context review; a Semgrep hit is not a confirmed bug.
+rules:
+  - id: python-sql-fstring-candidate
+    languages: [python]
+    severity: WARNING
+    message: SQL assembled with an f-string needs source-to-sink review.
+    metadata:
+      cwe: CWE-89
+      confidence: low
+    patterns:
+      - pattern-either:
+          - pattern: $DB.execute(f"...", ...)
+          - patterns:
+              - pattern-inside: |
+                  $SQL = f"..."
+                  ...
+              - pattern: $DB.execute($SQL, ...)
+
+  - id: python-sql-tainted-input
+    languages: [python]
+    mode: taint
+    severity: WARNING
+    message: Untrusted input reaches a database query string; review parameter binding.
+    metadata:
+      cwe: CWE-89
+      confidence: medium
+    pattern-sources:
+      # Public function arguments are candidate trust boundaries, subject to review.
+      - patterns:
+          - pattern-inside: |
+              def $FUNC(..., $ARG, ...):
+                  ...
+          - focus-metavariable: $ARG
+      - pattern: input(...)
+      - pattern: $REQ.args.get(...)
+      - pattern: $REQ.args[...]
+      - pattern: $REQ.form.get(...)
+      - pattern: $REQ.form[...]
+      - pattern: $REQ.values.get(...)
+      - pattern: $REQ.json.get(...)
+      - pattern: $REQ.get_json(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.execute($QUERY, ...)
+              - pattern: $DB.executemany($QUERY, ...)
+              - pattern: $DB.query($QUERY, ...)
+          - focus-metavariable: $QUERY
+
+  - id: python-command-injection-tainted-input
+    languages: [python]
+    mode: taint
+    severity: WARNING
+    message: Untrusted input reaches a shell command sink; avoid shell string construction.
+    metadata:
+      cwe: CWE-78
+      confidence: medium
+    pattern-sources:
+      # Public function arguments are candidate trust boundaries, subject to review.
+      - patterns:
+          - pattern-inside: |
+              def $FUNC(..., $ARG, ...):
+                  ...
+          - focus-metavariable: $ARG
+      - pattern: input(...)
+      - pattern: $REQ.args.get(...)
+      - pattern: $REQ.args[...]
+      - pattern: $REQ.form.get(...)
+      - pattern: $REQ.form[...]
+      - pattern: $REQ.values.get(...)
+      - pattern: $REQ.json.get(...)
+      - pattern: $REQ.get_json(...)
+      - pattern: $REQ.GET.get(...)
+      - pattern: $REQ.GET[...]
+      - pattern: $REQ.POST.get(...)
+      - pattern: $REQ.POST[...]
+    pattern-sanitizers:
+      - pattern: shlex.quote(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: os.system($CMD)
+              - pattern: os.popen($CMD)
+              - pattern: subprocess.run($CMD, ..., shell=True, ...)
+              - pattern: subprocess.Popen($CMD, ..., shell=True, ...)
+              - pattern: subprocess.call($CMD, ..., shell=True, ...)
+              - pattern: subprocess.check_call($CMD, ..., shell=True, ...)
+              - pattern: subprocess.check_output($CMD, ..., shell=True, ...)
+          - focus-metavariable: $CMD
+
+  - id: python-path-traversal-tainted-input
+    languages: [python]
+    mode: taint
+    severity: WARNING
+    message: Untrusted input reaches a filesystem path sink; review path containment checks.
+    metadata:
+      cwe: CWE-22
+      confidence: low
+    pattern-sources:
+      # Public function arguments are candidate trust boundaries, subject to review.
+      - patterns:
+          - pattern-inside: |
+              def $FUNC(..., $ARG, ...):
+                  ...
+          - focus-metavariable: $ARG
+      - pattern: input(...)
+      - pattern: $REQ.args.get(...)
+      - pattern: $REQ.args[...]
+      - pattern: $REQ.form.get(...)
+      - pattern: $REQ.form[...]
+      - pattern: $REQ.values.get(...)
+      - pattern: $REQ.json.get(...)
+      - pattern: $REQ.get_json(...)
+      - pattern: $REQ.GET.get(...)
+      - pattern: $REQ.GET[...]
+      - pattern: $REQ.POST.get(...)
+      - pattern: $REQ.POST[...]
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: open($PATH, ...)
+              - pattern: io.open($PATH, ...)
+              - pattern: os.open($PATH, ...)
+              - pattern: pathlib.Path($PATH).open(...)
+              - pattern: pathlib.Path($PATH).read_text(...)
+              - pattern: pathlib.Path($PATH).read_bytes(...)
+              - pattern: send_file($PATH, ...)
+              - pattern: flask.send_file($PATH, ...)
+          - focus-metavariable: $PATH
+
+  - id: python-unsafe-deserialization
+    languages: [python]
+    severity: WARNING
+    message: Potentially unsafe deserialization; verify data trust and loader choice.
+    metadata:
+      cwe: CWE-502
+      confidence: medium
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+      - pattern: cPickle.load(...)
+      - pattern: cPickle.loads(...)
+      - pattern: _pickle.load(...)
+      - pattern: _pickle.loads(...)
+      - pattern: dill.load(...)
+      - pattern: dill.loads(...)
+      - pattern: yaml.unsafe_load(...)
+      - pattern: yaml.load(..., Loader=yaml.Loader, ...)
+      - pattern: yaml.load(..., Loader=yaml.UnsafeLoader, ...)
+
+  - id: python-hardcoded-secret-candidate
+    languages: [python]
+    severity: WARNING
+    message: Possible hard-coded credential; verify that this is not a placeholder or test value.
+    metadata:
+      cwe: CWE-798
+      confidence: low
+    pattern-regex: >-
+      (?i)\b(?:api[_-]?key|secret|password|passwd|token|private[_-]?key|signing[_-]?key|access[_-]?key|encryption[_-]?key|client[_-]?secret)\b\s*[:=]\s*["'](?!your[_ -]?|change[_ -]?me|example|dummy|placeholder|test["'])[A-Za-z0-9_./+=:-]{8,}["']
+
+  - id: python-hardcoded-secret-constant
+    languages: [python]
+    severity: WARNING
+    message: Module-level constant looks like a signing/API credential literal.
+    metadata:
+      cwe: CWE-798
+      confidence: medium
+    pattern-regex: |-
+      (?i)^[A-Z][A-Z0-9_]*(?:KEY|SECRET|TOKEN|PASSWORD|PASSWD|CREDENTIAL)[A-Z0-9_]*\s*(?::\s*\w+\s*)?=\s*["'][A-Za-z0-9_./+=:-]{8,}["']
+    pattern-not-regex: |-
+      (?i)os\.environ|getenv\(
+
+  - id: python-ssrf-tainted-input
+    languages: [python]
+    mode: taint
+    severity: WARNING
+    message: Untrusted input reaches an outbound URL request; review destination restrictions.
+    metadata:
+      cwe: CWE-918
+      confidence: medium
+    pattern-sources:
+      # Public function arguments are candidate trust boundaries, subject to review.
+      - patterns:
+          - pattern-inside: |
+              def $FUNC(..., $ARG, ...):
+                  ...
+          - focus-metavariable: $ARG
+      - pattern: input(...)
+      - pattern: $REQ.args.get(...)
+      - pattern: $REQ.args[...]
+      - pattern: $REQ.form.get(...)
+      - pattern: $REQ.form[...]
+      - pattern: $REQ.values.get(...)
+      - pattern: $REQ.json.get(...)
+      - pattern: $REQ.get_json(...)
+      - pattern: $REQ.GET.get(...)
+      - pattern: $REQ.GET[...]
+      - pattern: $REQ.POST.get(...)
+      - pattern: $REQ.POST[...]
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: requests.get($URL, ...)
+              - pattern: requests.post($URL, ...)
+              - pattern: requests.put($URL, ...)
+              - pattern: requests.delete($URL, ...)
+              - pattern: requests.request(..., url=$URL, ...)
+              - pattern: httpx.get($URL, ...)
+              - pattern: httpx.post($URL, ...)
+              - pattern: httpx.put($URL, ...)
+              - pattern: httpx.delete($URL, ...)
+              - pattern: urllib.request.urlopen($URL, ...)
+          - focus-metavariable: $URL
+
+  - id: python-xss-unescaped-output
+    languages: [python]
+    mode: taint
+    severity: WARNING
+    message: Untrusted input reaches an HTML-safe or HTML response sink; review escaping.
+    metadata:
+      cwe: CWE-79
+      confidence: low
+    pattern-sources:
+      # Public function arguments are candidate trust boundaries, subject to review.
+      - patterns:
+          - pattern-inside: |
+              def $FUNC(..., $ARG, ...):
+                  ...
+          - focus-metavariable: $ARG
+      - pattern: input(...)
+      - pattern: $REQ.args.get(...)
+      - pattern: $REQ.args[...]
+      - pattern: $REQ.form.get(...)
+      - pattern: $REQ.form[...]
+      - pattern: $REQ.values.get(...)
+      - pattern: $REQ.json.get(...)
+      - pattern: $REQ.get_json(...)
+      - pattern: $REQ.GET.get(...)
+      - pattern: $REQ.GET[...]
+      - pattern: $REQ.POST.get(...)
+      - pattern: $REQ.POST[...]
+    pattern-sanitizers:
+      - pattern: html.escape(...)
+      - pattern: markupsafe.escape(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: markupsafe.Markup($HTML)
+              - pattern: Markup($HTML)
+              - pattern: mark_safe($HTML)
+              - pattern: django.utils.safestring.mark_safe($HTML)
+              - pattern: flask.Response($HTML, ...)
+              - pattern: django.http.HttpResponse($HTML, ...)
+          - focus-metavariable: $HTML
+
+  - id: python-xss-interpolated-html-return
+    languages: [python]
+    mode: taint
+    severity: WARNING
+    message: Function returns HTML built from an unescaped value; review whether escaping covers it.
+    metadata:
+      cwe: CWE-79
+      confidence: medium
+    pattern-sources:
+      - patterns:
+          - pattern-inside: |
+              def $FUNC(..., $ARG, ...):
+                  ...
+          - focus-metavariable: $ARG
+      - pattern: input(...)
+      - pattern: $REQ.args.get(...)
+      - pattern: $REQ.form.get(...)
+      - pattern: $REQ.values.get(...)
+      - pattern: $REQ.GET.get(...)
+      - pattern: $REQ.POST.get(...)
+    pattern-sanitizers:
+      - pattern: html.escape(...)
+      - pattern: markupsafe.escape(...)
+      - pattern: escape(...)
+    pattern-sinks:
+      - patterns:
+          - pattern: return f"...{$X}..."
+          - focus-metavariable: $X

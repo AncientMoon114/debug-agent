@@ -1,0 +1,13 @@
+# Runtime (pinned to the versions used for the reported results)
+langgraph==1.2.24
+pydantic==2.14.4
+openai==2.54.0
+httpx==0.29.0
+python-dotenv==1.2.4
+semgrep==1.188.0
+
+# Test / QA
+setuptools==84.2.1
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8

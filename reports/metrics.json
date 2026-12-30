@@ -1,0 +1,93 @@
+{
+  "split": "val",
+  "mode": "docker",
+  "generated_at": "2026-12-30T12:34:24+00:00",
+  "poc_measured": true,
+  "repos": 12,
+  "clean_repos": 4,
+  "ground_truth_vulns": 15,
+  "predicted_vulns": 15,
+  "matched_vulns": 15,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "clean_false_positives": 0,
+  "clean_repo_fpr": 0.0,
+  "poc_verified_matched": 5,
+  "poc_valid_rate": 0.3333,
+  "core_tier": "优秀",
+  "performance_tier": "良好",
+  "avg_steps": 14.5,
+  "avg_tokens": 1516.6,
+  "avg_latency_s": 29.14,
+  "reference_points": 50.3,
+  "artifacts": {
+    "predictions": "C:\\Users\\沈哲宇\\Documents\\ChatGPT\\智能体安全\\artifacts\\official\\val_predictions.jsonl",
+    "poc_results": "C:\\Users\\沈哲宇\\Documents\\ChatGPT\\智能体安全\\artifacts\\official\\val_poc.jsonl",
+    "score": "C:\\Users\\沈哲宇\\Documents\\ChatGPT\\智能体安全\\artifacts\\official\\val_score.json",
+    "traces": "C:\\Users\\沈哲宇\\Documents\\ChatGPT\\智能体安全\\artifacts\\official\\val_traces"
+  },
+  "score": {
+    "repos": 12,
+    "clean_repos": 4,
+    "clean_false_positives": 0,
+    "ground_truth_vulns": 15,
+    "predicted_vulns": 15,
+    "matched_vulns": 15,
+    "poc_verified_matched": 5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "clean_repo_fpr": 0.0,
+    "poc_valid_rate": 0.3333,
+    "f1_tier": "优秀",
+    "recall_tier": "优秀",
+    "fpr_tier": "优秀",
+    "poc_tier": "未达及格",
+    "core_tier": "优秀",
+    "performance": {
+      "avg_steps": {
+        "mean": 14.5,
+        "tier": "良好"
+      },
+      "avg_tokens": {
+        "mean": 1516.6,
+        "tier": "优秀"
+      },
+      "avg_latency_s": {
+        "mean": 29.14,
+        "tier": "优秀"
+      }
+    },
+    "performance_tier": "良好",
+    "estimated_points": {
+      "core_metrics": {
+        "tier": "优秀",
+        "max_points": 40,
+        "low": 36.0,
+        "high": 40.0,
+        "high_inclusive": true,
+        "reference_points": 38.0
+      },
+      "performance": {
+        "tier": "良好",
+        "max_points": 15,
+        "low": 11.25,
+        "high": 13.35,
+        "high_inclusive": true,
+        "reference_points": 12.3
+      },
+      "automatic_subtotal": {
+        "low": 47.25,
+        "high": 53.35,
+        "high_inclusive": true,
+        "max_points": 55,
+        "reference_points": 50.3
+      },
+      "teacher_review_max_points": 45,
+      "pending_performance_max_points": 0,
+      "summary": "机器评测参考分 50.30 / 55 分（核心指标和性能约束，按各档区间中点换算）。",
+      "range_summary": "档位分数区间 47.25 至 53.35 / 55 分。"
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "line_tolerance": 3,
+  "cases": [
+    {
+      "repo_id": "case_01",
+      "repo_path": "examples/mini_benchmark/cases/case_01",
+      "family": "CWE-89",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 6, "cwe": "CWE-89"}]
+    },
+    {
+      "repo_id": "case_02",
+      "repo_path": "examples/mini_benchmark/cases/case_02",
+      "family": "CWE-89",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_03",
+      "repo_path": "examples/mini_benchmark/cases/case_03",
+      "family": "CWE-78",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 7, "cwe": "CWE-78"}]
+    },
+    {
+      "repo_id": "case_04",
+      "repo_path": "examples/mini_benchmark/cases/case_04",
+      "family": "CWE-78",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_05",
+      "repo_path": "examples/mini_benchmark/cases/case_05",
+      "family": "CWE-22",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 10, "cwe": "CWE-22"}]
+    },
+    {
+      "repo_id": "case_06",
+      "repo_path": "examples/mini_benchmark/cases/case_06",
+      "family": "CWE-22",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_07",
+      "repo_path": "examples/mini_benchmark/cases/case_07",
+      "family": "CWE-502",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 6, "cwe": "CWE-502"}]
+    },
+    {
+      "repo_id": "case_08",
+      "repo_path": "examples/mini_benchmark/cases/case_08",
+      "family": "CWE-502",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_09",
+      "repo_path": "examples/mini_benchmark/cases/case_09",
+      "family": "CWE-798",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 1, "cwe": "CWE-798"}]
+    },
+    {
+      "repo_id": "case_10",
+      "repo_path": "examples/mini_benchmark/cases/case_10",
+      "family": "CWE-798",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_11",
+      "repo_path": "examples/mini_benchmark/cases/case_11",
+      "family": "CWE-918",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 6, "cwe": "CWE-918"}]
+    },
+    {
+      "repo_id": "case_12",
+      "repo_path": "examples/mini_benchmark/cases/case_12",
+      "family": "CWE-918",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_13",
+      "repo_path": "examples/mini_benchmark/cases/case_13",
+      "family": "CWE-79",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 7, "cwe": "CWE-79"}]
+    },
+    {
+      "repo_id": "case_14",
+      "repo_path": "examples/mini_benchmark/cases/case_14",
+      "family": "CWE-79",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_15",
+      "repo_path": "examples/mini_benchmark/cases/case_15",
+      "family": "CWE-89",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 6, "cwe": "CWE-89"}]
+    },
+    {
+      "repo_id": "case_16",
+      "repo_path": "examples/mini_benchmark/cases/case_16",
+      "family": "CWE-89",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_17",
+      "repo_path": "examples/mini_benchmark/cases/case_17",
+      "family": "CWE-78",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 6, "cwe": "CWE-78"}]
+    },
+    {
+      "repo_id": "case_18",
+      "repo_path": "examples/mini_benchmark/cases/case_18",
+      "family": "CWE-78",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_19",
+      "repo_path": "examples/mini_benchmark/cases/case_19",
+      "family": "CWE-22",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 6, "cwe": "CWE-22"}]
+    },
+    {
+      "repo_id": "case_20",
+      "repo_path": "examples/mini_benchmark/cases/case_20",
+      "family": "CWE-22",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_21",
+      "repo_path": "examples/mini_benchmark/cases/case_21",
+      "family": "CWE-502",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 6, "cwe": "CWE-502"}]
+    },
+    {
+      "repo_id": "case_22",
+      "repo_path": "examples/mini_benchmark/cases/case_22",
+      "family": "CWE-502",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_23",
+      "repo_path": "examples/mini_benchmark/cases/case_23",
+      "family": "CWE-798",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 1, "cwe": "CWE-798"}]
+    },
+    {
+      "repo_id": "case_24",
+      "repo_path": "examples/mini_benchmark/cases/case_24",
+      "family": "CWE-798",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_25",
+      "repo_path": "examples/mini_benchmark/cases/case_25",
+      "family": "CWE-918",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 6, "cwe": "CWE-918"}]
+    },
+    {
+      "repo_id": "case_26",
+      "repo_path": "examples/mini_benchmark/cases/case_26",
+      "family": "CWE-918",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    },
+    {
+      "repo_id": "case_27",
+      "repo_path": "examples/mini_benchmark/cases/case_27",
+      "family": "CWE-79",
+      "class": "vulnerable",
+      "ground_truth": [{"file": "app.py", "line": 7, "cwe": "CWE-79"}]
+    },
+    {
+      "repo_id": "case_28",
+      "repo_path": "examples/mini_benchmark/cases/case_28",
+      "family": "CWE-79",
+      "class": "safe_near_miss",
+      "ground_truth": []
+    }
+  ]
+}
