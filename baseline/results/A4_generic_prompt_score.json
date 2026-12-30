@@ -1,0 +1,63 @@
+{
+  "repos": 12,
+  "clean_repos": 4,
+  "clean_false_positives": 0,
+  "ground_truth_vulns": 15,
+  "predicted_vulns": 9,
+  "matched_vulns": 9,
+  "poc_verified_matched": 5,
+  "precision": 1.0,
+  "recall": 0.6,
+  "f1": 0.75,
+  "clean_repo_fpr": 0.0,
+  "poc_valid_rate": 0.5556,
+  "f1_tier": "良好",
+  "recall_tier": "及格",
+  "fpr_tier": "优秀",
+  "poc_tier": "良好",
+  "core_tier": "良好",
+  "performance": {
+    "avg_steps": {
+      "mean": 14.0,
+      "tier": "良好"
+    },
+    "avg_tokens": {
+      "mean": 1400.2,
+      "tier": "优秀"
+    },
+    "avg_latency_s": {
+      "mean": 26.13,
+      "tier": "优秀"
+    }
+  },
+  "performance_tier": "良好",
+  "estimated_points": {
+    "core_metrics": {
+      "tier": "良好",
+      "max_points": 40,
+      "low": 30.0,
+      "high": 35.6,
+      "high_inclusive": true,
+      "reference_points": 32.8
+    },
+    "performance": {
+      "tier": "良好",
+      "max_points": 15,
+      "low": 11.25,
+      "high": 13.35,
+      "high_inclusive": true,
+      "reference_points": 12.3
+    },
+    "automatic_subtotal": {
+      "low": 41.25,
+      "high": 48.95,
+      "high_inclusive": true,
+      "max_points": 55,
+      "reference_points": 45.1
+    },
+    "teacher_review_max_points": 45,
+    "pending_performance_max_points": 0,
+    "summary": "机器评测参考分 45.10 / 55 分（核心指标和性能约束，按各档区间中点换算）。",
+    "range_summary": "档位分数区间 41.25 至 48.95 / 55 分。"
+  }
+}
